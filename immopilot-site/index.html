@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ImmoPilot — Vos candidatures locatives, sous contrôle</title>
-<meta name="description" content="ImmoPilot, le logiciel des agences immobilières pour gérer les candidatures locatives : dossiers complets, tri, relances et suivi au même endroit. Louez plus vite, n’oubliez plus aucun candidat.">
+<meta name="description" content="ImmoPilot, le logiciel des agences immobilières pour gérer les candidatures locatives : dossiers complets, tri, relances et suivi au même endroit. Essai gratuit de 30 jours, sans carte bancaire, sans engagement.">
 <link rel="canonical" href="https://immopilot.world/">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#05060a">
@@ -104,7 +104,7 @@
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
       <a href="#tri">Produit</a>
-      <a href="#actions">Fonctionnalités</a>
+      <a href="#ia">Assistant IA</a>
       <a href="#securite">Sécurité</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">FAQ</a>
@@ -141,6 +141,7 @@
         <a class="btn btn-primary" href="#demo" data-track="cta_hero">Demander une démo</a>
         <a class="btn btn-ghost" href="#chaos">Voir comment ça marche <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
       </div>
+      <p class="hero-note cascade" style="--i:7">Essai gratuit de 30 jours · Sans carte bancaire · Sans engagement · À partir de 39 € HT par mois</p>
     </div>
     <div class="hero-visual cascade" style="--i:5" data-hero-visual aria-hidden="true">
       <div class="tilt" data-tilt>
@@ -159,7 +160,7 @@
         <span class="swap" data-chaos-before>Des e-mails. Des PDF.<br>Des tableurs. <span class="muted">Le chaos.</span></span>
         <span class="swap" data-chaos-after>Chaque pièce.<br><span class="grad">À sa place.</span></span>
       </h2>
-      <p class="sub">Les pièces arrivent de partout : portails, e-mails, messages. ImmoPilot les rattache au bon candidat et au bon bien, et vous montre ce qui manque.</p>
+      <p class="sub">Aujourd’hui, les pièces arrivent de partout : e-mails, messages, pièces jointes. Avec ImmoPilot, chaque candidat dépose les siennes dans son dossier, et vous voyez tout de suite ce qui manque.</p>
     </div>
     <div class="chaos-field" data-chaos-field aria-hidden="true"></div>
     <div class="chaos-app glass-thick" data-chaos-app aria-hidden="true"></div>
@@ -173,7 +174,7 @@
       <p class="eyebrow">Le tri intelligent</p>
       <h2 id="tri-title" class="h2">Les bons dossiers <span class="grad">remontent seuls.</span></h2>
       <ol class="steps" data-tri-steps>
-        <li class="is-active"><b>Tout arrive ici.</b> Portails, e-mails, formulaire : chaque candidature crée sa fiche.</li>
+        <li class="is-active"><b>Tout arrive ici.</b> Un lien de candidature par bien : chaque demande crée sa fiche.</li>
         <li><b>Filtrez en un geste.</b> « Dossier complet », « À relancer » : la liste suit.</li>
         <li><b>Repérez les plus solides.</b> Le score de chaque dossier vous dit où regarder d’abord.</li>
         <li><b>Toute l’équipe est à jour.</b> Les compteurs de la barre latérale bougent en direct.</li>
@@ -191,7 +192,7 @@
     <div class="cmdk-copy">
       <p class="eyebrow">Palette de commandes</p>
       <h2 id="cmdk-title" class="h2"><span class="kbd-xl" data-mod-key>⌘</span><span class="kbd-xl">K</span>. Tout, tout de suite.</h2>
-      <p class="sub">Un candidat, un bien, une action : tapez trois lettres, Entrée, c’est fait. Sans quitter le clavier.</p>
+      <p class="sub">Un candidat, un bien, une visite : tapez trois lettres, Entrée, vous y êtes. Sans quitter le clavier.</p>
       <button class="btn btn-ghost" type="button" data-cmdk-open data-track="cmdk_try">Essayez ici : <kbd data-mod-key>⌘</kbd><kbd>K</kbd></button>
     </div>
     <div class="cmdk-demo" aria-hidden="true">
@@ -201,39 +202,28 @@
         <ul class="palette-list" data-cmdk-results></ul>
       </div>
     </div>
-    <div class="toast toast-demo" data-cmdk-toast aria-hidden="true"><svg><use href="#i-check"/></svg><span>3 relances envoyées</span><b>Annuler</b></div>
+    <div class="toast toast-demo" data-cmdk-toast aria-hidden="true"><svg><use href="#i-check"/></svg><span>Dossier de Camille Durand ouvert</span></div>
   </div>
 </section>
 
-<!-- ============ 6. ACTIONS ============ -->
-<section id="actions" class="section actions" aria-labelledby="actions-title">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="eyebrow">Bientôt : actions en un geste</p>
-      <h2 id="actions-title" class="h2">Dix dossiers.<br><span class="grad">Une seule action.</span></h2>
-      <p class="sub">En préparation : cochez, glissez, c’est réglé. Relancer tout un groupe, appeler ou écrire depuis la liste, exporter vers Excel, et annuler en cas d’erreur.</p>
-      <ul class="feat-list">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sélection multiple et actions groupées — <em>à venir</em></li>
-        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Appel et e-mail en un geste — <em>à venir</em></li>
-        <li><svg aria-hidden="true"><use href="#i-down"/></svg>Export CSV compatible Excel (format français) — <em>à venir</em></li>
-        <li><svg aria-hidden="true"><use href="#i-undo"/></svg>Annuler, toujours, partout — <em>à venir</em></li>
-      </ul>
+<!-- ============ 6. ASSISTANT IA ============ -->
+<!-- Chaque point correspond à une fonction présente dans lib/ai.ts de l’application (docs/etudes/00-produit-reel.md). -->
+<section id="ia" class="section ia" aria-labelledby="ia-title">
+  <div class="wrap">
+    <div class="center reveal">
+      <p class="eyebrow">Assistant IA intégré</p>
+      <h2 id="ia-title" class="h2">L’IA prépare.<br><span class="grad">Vous décidez.</span></h2>
+      <p class="sub">Le travail répétitif d’un dossier de location, fait en quelques secondes. Rien n’est envoyé ni décidé sans vous.</p>
     </div>
-    <div class="demo-card glass-thick reveal" data-actions-demo>
-      <div class="demo-head">
-        <span class="demo-tag">Essayez</span>
-        <span class="demo-hint">Aperçu d’une fonctionnalité à venir : cochez des lignes, ou glissez-les vers la gauche</span>
-      </div>
-      <ul class="act-list" data-act-list aria-label="Candidatures de démonstration"></ul>
-      <div class="act-empty" data-act-empty hidden>Tout est traité. <button type="button" class="link" data-act-reset>Recommencer</button></div>
-      <div class="act-bar" data-act-bar role="toolbar" aria-label="Actions groupées" hidden>
-        <span data-act-count>0 sélectionné</span>
-        <button type="button" class="chip-btn" data-act="relance"><svg aria-hidden="true"><use href="#i-mail"/></svg>Relancer</button>
-        <button type="button" class="chip-btn" data-act="csv"><svg aria-hidden="true"><use href="#i-down"/></svg>Export CSV</button>
-        <button type="button" class="chip-btn" data-act="archive"><svg aria-hidden="true"><use href="#i-archive"/></svg>Archiver</button>
-      </div>
-      <p class="mock-note">Données fictives de démonstration.</p>
+    <div class="sec-grid ia-grid">
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-file"/></svg><h3>Pièces rangées</h3><p>Chaque pièce déposée est classée dans la bonne case du dossier. Il vous reste à la valider.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-list"/></svg><h3>Synthèse du dossier</h3><p>Profil, points forts, points de vigilance, pièces manquantes : l’essentiel d’une candidature en quelques phrases.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>Réponses rédigées</h3><p>Un brouillon de message adapté au candidat. Vous relisez, vous corrigez, vous envoyez.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-spark"/></svg><h3>Prospects qualifiés</h3><p>Collez un e-mail ou un message reçu : ImmoPilot en tire une fiche prospect prête à suivre.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-cal"/></svg><h3>Comptes rendus de visite</h3><p>Vos notes prises sur le vif deviennent un compte rendu structuré, rattaché au dossier.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-search"/></svg><h3>Une question, une réponse</h3><p>« Qui dois-je relancer aujourd’hui ? » L’assistant répond à partir de vos dossiers, de vos visites et de vos tâches.</p></div>
     </div>
+    <p class="form-note price-note reveal">Le classement des pièces est inclus dans toutes les offres. La synthèse, les réponses rédigées, la qualification et l’assistant sont inclus dans l’offre Agence. L’IA ne vérifie pas l’authenticité des documents.</p>
   </div>
 </section>
 
@@ -269,7 +259,7 @@
               <p class="next">Relancer pour 2 pièces manquantes</p>
               <div class="v-actions"><span class="chip-btn"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</span><span class="chip-btn"><svg aria-hidden="true"><use href="#i-mail"/></svg>Relancer</span></div>
               <h3 class="v-h">Historique</h3>
-              <p class="tl">Il y a 3 j · Demande reçue depuis un portail</p><p class="tl">Hier · Visite réalisée</p>
+              <p class="tl">Il y a 3 j · Demande reçue par le formulaire</p><p class="tl">Hier · Visite réalisée</p>
             </div>
           </div>
         </div>
@@ -332,6 +322,38 @@
   </div>
 </section>
 
+<!-- ============ 9 bis. ACTIONS (à venir) ============ -->
+<section id="actions" class="section actions" aria-labelledby="actions-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Bientôt : actions en un geste</p>
+      <h2 id="actions-title" class="h2">Dix dossiers.<br><span class="grad">Une seule action.</span></h2>
+      <p class="sub">En préparation : cochez, glissez, c’est réglé. Relancer tout un groupe, appeler ou écrire depuis la liste, exporter vers Excel, et annuler en cas d’erreur.</p>
+      <ul class="feat-list">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sélection multiple et actions groupées — <em>à venir</em></li>
+        <li><svg aria-hidden="true"><use href="#i-phone"/></svg>Appel et e-mail en un geste — <em>à venir</em></li>
+        <li><svg aria-hidden="true"><use href="#i-down"/></svg>Export CSV compatible Excel (format français) — <em>à venir</em></li>
+        <li><svg aria-hidden="true"><use href="#i-undo"/></svg>Annuler, toujours, partout — <em>à venir</em></li>
+      </ul>
+    </div>
+    <div class="demo-card glass-thick reveal" data-actions-demo>
+      <div class="demo-head">
+        <span class="demo-tag">Essayez</span>
+        <span class="demo-hint">Aperçu d’une fonctionnalité à venir : cochez des lignes, ou glissez-les vers la gauche</span>
+      </div>
+      <ul class="act-list" data-act-list aria-label="Candidatures de démonstration"></ul>
+      <div class="act-empty" data-act-empty hidden>Tout est traité. <button type="button" class="link" data-act-reset>Recommencer</button></div>
+      <div class="act-bar" data-act-bar role="toolbar" aria-label="Actions groupées" hidden>
+        <span data-act-count>0 sélectionné</span>
+        <button type="button" class="chip-btn" data-act="relance"><svg aria-hidden="true"><use href="#i-mail"/></svg>Relancer</button>
+        <button type="button" class="chip-btn" data-act="csv"><svg aria-hidden="true"><use href="#i-down"/></svg>Export CSV</button>
+        <button type="button" class="chip-btn" data-act="archive"><svg aria-hidden="true"><use href="#i-archive"/></svg>Archiver</button>
+      </div>
+      <p class="mock-note">Données fictives de démonstration.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 10. THÈME ============ -->
 <section id="theme" class="pin theme-scene" data-scene="theme" aria-labelledby="theme-title">
   <div class="stage">
@@ -358,9 +380,33 @@
     </div>
     <div class="sec-grid">
       <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-users"/></svg><h3>Accès par rôle</h3><p>Un candidat ne voit que son propre dossier. Vos agents voient ceux de l’agence.</p></div>
-      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-lock"/></svg><h3>Hébergement</h3><p><span class="todo">[À COMPLÉTER : hébergeur et pays d’hébergement des données]</span></p></div>
-      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-erase"/></svg><h3>Droit à l’effacement</h3><p>Suppression d’un dossier sur demande du candidat <span class="todo">[À COMPLÉTER : délai et procédure]</span>.</p></div>
-      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Traçabilité</h3><p>Les étapes clés de chaque dossier sont horodatées dans son historique. <span class="todo">[À COMPLÉTER : durée de conservation, contact RGPD]</span></p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-lock"/></svg><h3>Connexion chiffrée</h3><p>Tous les échanges entre votre navigateur et ImmoPilot passent par une connexion chiffrée (HTTPS).</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-erase"/></svg><h3>Droit à l’effacement</h3><p>Un dossier et ses pièces sont supprimés sur demande, de l’agence ou du candidat.</p></div>
+      <div class="sec-item reveal"><svg aria-hidden="true"><use href="#i-shield"/></svg><h3>Traçabilité</h3><p>Les étapes clés de chaque dossier sont horodatées dans son historique. Le détail est dans la <a class="link" href="legal.html#confidentialite">politique de confidentialité</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 bis. CALCULATEUR ============ -->
+<!-- Simple multiplication des valeurs saisies par le visiteur. Seule donnée sourcée : 13 candidats par annonce
+     (baromètre Manda, 1er semestre 2026). Les deux autres valeurs de départ sont des exemples à ajuster. -->
+<section id="calcul" class="section calc" aria-labelledby="calc-title">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Faites le calcul</p>
+      <h2 id="calc-title" class="h2">Vos candidatures,<br><span class="grad">en heures.</span></h2>
+      <p class="sub">En France, une annonce de location reçoit 13 candidats en moyenne (baromètre Manda, 1er semestre 2026). Réglez les curseurs sur les chiffres de votre agence.</p>
+    </div>
+    <div class="calc-card glass-thick reveal" data-calc>
+      <div class="calc-row"><label for="c-ads">Annonces de location par mois</label><output for="c-ads" data-calc-o="ads">8</output>
+        <input id="c-ads" type="range" min="1" max="40" step="1" value="8" data-calc-i="ads"></div>
+      <div class="calc-row"><label for="c-cand">Candidats par annonce</label><output for="c-cand" data-calc-o="cand">13</output>
+        <input id="c-cand" type="range" min="1" max="50" step="1" value="13" data-calc-i="cand"></div>
+      <div class="calc-row"><label for="c-min">Minutes passées par candidature</label><output for="c-min" data-calc-o="min">10</output>
+        <input id="c-min" type="range" min="1" max="30" step="1" value="10" data-calc-i="min"></div>
+      <p class="calc-out" aria-live="polite"><b data-calc-hours>17 h</b><span>par mois passées sur les candidatures, <span data-calc-detail>soit 104 candidatures à traiter</span>.</span></p>
+      <a class="btn btn-primary btn-block" href="#demo" data-track="cta_calc">Essayer ImmoPilot 30 jours</a>
+      <p class="form-note">Votre calcul, avec vos chiffres. Réception, vérification des pièces, relances, réponses : comptez tout le temps passé par candidat.</p>
     </div>
   </div>
 </section>
@@ -384,23 +430,23 @@
         <h3>Essentiel</h3><p class="price-for">Pour la petite agence qui loue, jusqu’à 3 utilisateurs.</p>
         <p class="amount"><b data-price-month="39">39 €</b><span data-price-unit>HT / mois / agence</span></p>
         <ul><li>Candidatures, statuts et score</li><li>Formulaire de candidature par bien</li><li>Portail candidat et pièces classées par l’IA</li><li>Modèles de messages et e-mails aux candidats</li><li>Recherche ⌘K</li><li>Jusqu’à 10 biens actifs</li></ul>
-        <a class="btn btn-ghost" href="#demo" data-track="cta_price_essentiel">Essayer 30 jours</a>
+        <a class="btn btn-ghost" href="#demo" data-track="cta_price_essentiel" data-offer="Essentiel">Essayer 30 jours</a>
       </article>
       <article class="price price-hl glass-thick reveal">
         <span class="price-tag">Recommandé</span>
         <h3>Agence</h3><p class="price-for">Pour l’agence avec un service location, jusqu’à 10 utilisateurs.</p>
         <p class="amount"><b data-price-month="79">79 €</b><span data-price-unit>HT / mois / agence</span></p>
         <ul><li>Tout Essentiel</li><li>Synthèse des dossiers et réponses rédigées par l’IA</li><li>Qualification des prospects par l’IA</li><li>Visites et comptes rendus</li><li>Tâches d’équipe et pilotage de l’activité</li><li>Jusqu’à 50 biens actifs</li></ul>
-        <a class="btn btn-primary" href="#demo" data-track="cta_price_agence">Demander une démo</a>
+        <a class="btn btn-primary" href="#demo" data-track="cta_price_agence" data-offer="Agence">Essayer 30 jours</a>
       </article>
       <article class="price glass-thick reveal">
         <h3>Réseau</h3><p class="price-for">Pour plusieurs agences.</p>
         <p class="amount"><b>Sur devis</b><span>selon le nombre d’agences</span></p>
         <ul><li>Tout Agence</li><li>Utilisateurs et biens selon vos besoins</li><li>Accompagnement au déploiement</li></ul>
-        <a class="btn btn-ghost" href="#demo" data-track="cta_price_reseau">Nous contacter</a>
+        <a class="btn btn-ghost" href="#demo" data-track="cta_price_reseau" data-offer="Réseau">Nous contacter</a>
       </article>
     </div>
-    <p class="form-note price-note reveal">Prix hors taxes ; TVA selon le statut de l’éditeur <span class="todo">[À COMPLÉTER]</span>. Sans engagement, résiliable chaque mois. Essai gratuit de 30 jours, sans carte bancaire. Aucun frais de mise en place. Paiement par carte bancaire. Facturation annuelle : −15 %.</p>
+    <p class="form-note price-note reveal">Prix hors taxes. Sans engagement, résiliable chaque mois. Essai gratuit de 30 jours, sans carte bancaire. Aucun frais de mise en place. Paiement par carte bancaire. Facturation annuelle : −15 %.</p>
   </div>
 </section>
 
@@ -409,11 +455,15 @@
   <div class="wrap narrow">
     <h2 id="faq-title" class="h2 center reveal">Questions fréquentes.</h2>
     <div class="faq-list" data-faq>
+      <details><summary>Dois-je changer de logiciel d’agence ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Non. ImmoPilot s’utilise à côté de votre logiciel actuel : il s’occupe des candidatures, de l’annonce jusqu’au choix du locataire. Il ne se connecte pas encore aux logiciels métier ni aux portails d’annonces : vous créez vos biens à louer directement dans ImmoPilot.</p></div></details>
+      <details><summary>Comment mes candidats déposent-ils leur dossier ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Chaque bien a son lien de candidature, à glisser dans votre annonce ou dans vos réponses. Le candidat remplit sa demande, puis dépose ses pièces depuis son espace. Vous n’avez plus à les réclamer une par une.</p></div></details>
       <details><summary>Faut-il installer quelque chose ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Non. ImmoPilot fonctionne dans le navigateur, sur ordinateur comme sur téléphone. Vos candidats n’ont rien à installer non plus.</p></div></details>
       <details><summary>Combien de temps faut-il pour démarrer ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Votre espace est prêt dès la démo, et la mise en route est accompagnée pendant l’essai gratuit de 30 jours.</p></div></details>
       <details><summary>Mes candidats ont-ils un accès ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Oui. Chaque candidat dispose d’une vue Candidat : il voit l’avancement de son dossier et dépose lui-même les pièces manquantes.</p></div></details>
-      <details><summary>Puis-je récupérer mes données ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Oui. L’export de vos données (format CSV) est en préparation ; d’ici là, nous vous les transmettons sur simple demande <span class="todo">[À VALIDER]</span>. L’import de données existantes n’est pas encore disponible.</p></div></details>
-      <details><summary>Les données des candidats sont-elles protégées ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Les accès sont cloisonnés par rôle et les étapes clés de chaque dossier sont horodatées. <span class="todo">[À COMPLÉTER : hébergement, conformité RGPD, sous-traitants]</span></p></div></details>
+      <details><summary>Puis-je récupérer mes données ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Oui. L’export de vos données (format CSV) est en préparation ; d’ici là, nous vous les transmettons sur simple demande. L’import de données existantes n’est pas encore disponible.</p></div></details>
+      <details><summary>Les données des candidats sont-elles protégées ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Les accès sont cloisonnés par rôle, jusque dans la base de données : un candidat ne voit que son dossier, une agence ne voit que les siens. Les échanges sont chiffrés (HTTPS) et les étapes clés de chaque dossier sont horodatées. Le détail est dans la <a class="link" href="legal.html#confidentialite">politique de confidentialité</a>.</p></div></details>
+      <details><summary>Que fait l’IA, concrètement ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Elle classe les pièces déposées, résume un dossier, rédige un brouillon de réponse, transforme un message reçu en fiche prospect et met vos notes de visite au propre. Elle ne décide jamais à votre place et n’envoie rien sans vous. Elle ne vérifie pas l’authenticité des documents.</p></div></details>
+      <details><summary>Que se passe-t-il à la fin de l’essai ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Rien d’automatique. Aucune carte bancaire n’est demandée pour l’essai, donc aucun paiement n’est prélevé. Si ImmoPilot vous convient, vous choisissez une offre ; sinon, tout s’arrête là.</p></div></details>
       <details><summary>Y a-t-il un engagement ?<svg aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="faq-a"><p>Non. Les abonnements sont sans engagement et résiliables chaque mois. L’essai de 30 jours est gratuit, sans carte bancaire.</p></div></details>
     </div>
   </div>
@@ -434,16 +484,22 @@
       <div class="field"><label for="f-agency">Nom de l’agence</label><input id="f-agency" name="agence" autocomplete="organization" required aria-describedby="e-agency"><p class="err" id="e-agency" aria-live="polite"></p></div>
       <div class="field"><label for="f-lots">Nombre de lots gérés</label>
         <select id="f-lots" name="lots" required aria-describedby="e-lots"><option value="">Choisir…</option><option>Moins de 100</option><option>100 à 300</option><option>300 à 1 000</option><option>Plus de 1 000</option></select><p class="err" id="e-lots" aria-live="polite"></p></div>
+      <input type="hidden" name="offre" value="" data-form-offer>
       <div class="hp" aria-hidden="true"><label for="f-site">Ne pas remplir ce champ</label><input id="f-site" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-primary btn-block" type="submit" data-track="demo_submit"><span data-submit-label>Demander ma démo</span></button>
       <p class="err form-status" data-form-status role="alert"></p>
-      <p class="form-note">Vos informations servent uniquement à répondre à votre demande de démonstration. Responsable du traitement : <span class="todo">[À COMPLÉTER : éditeur]</span>. Conservation : 3 ans après le dernier contact <span class="todo">[À VALIDER]</span>. <a class="link" href="legal.html#formulaire">Politique de confidentialité</a></p>
+      <p class="form-note">Vos informations servent uniquement à répondre à votre demande de démonstration. Responsable du traitement : l’éditeur d’ImmoPilot. Conservation : 3 ans après le dernier contact. <a class="link" href="legal.html#formulaire">Politique de confidentialité</a></p>
       <div class="form-done" data-form-done hidden tabindex="-1">
         <svg aria-hidden="true"><use href="#i-check"/></svg>
         <h3>Demande envoyée.</h3>
         <p data-form-done-msg>Merci, votre demande est bien envoyée. Nous revenons vers vous pour convenir d’un créneau.</p>
       </div>
     </form>
+    <ol class="how reveal">
+      <li><b>Vous demandez une démo</b>Quatre champs, moins d’une minute.</li>
+      <li><b>Nous vous montrons ImmoPilot</b>Trente minutes, sur vos propres biens.</li>
+      <li><b>Vous essayez 30 jours</b>Gratuit, sans carte bancaire, sans engagement.</li>
+    </ol>
   </div>
 </section>
 
@@ -452,12 +508,12 @@
 <!-- ============ 15. FOOTER ============ -->
 <footer class="footer">
   <div class="wrap foot-grid">
-    <div><a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="wm">immo<b>PILOT</b></span></a><p class="foot-tag">Vendez des résultats, pas des outils.</p></div>
-    <nav aria-label="Produit"><h3>Produit</h3><a href="#tri">Le tri</a><a href="#commande">Palette ⌘K</a><a href="#actions">Actions groupées</a><a href="#tarifs">Tarifs</a></nav>
-    <nav aria-label="Ressources"><h3>Ressources</h3><a href="#faq">FAQ</a><a href="#securite">Sécurité &amp; RGPD</a><a href="#demo">Demander une démo</a><span class="todo">[À COMPLÉTER : e-mail de contact]</span></nav>
+    <div><a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg><span class="wm">immo<b>PILOT</b></span></a><p class="foot-tag">De l’annonce au choix du locataire.</p></div>
+    <nav aria-label="Produit"><h3>Produit</h3><a href="#tri">Le tri</a><a href="#commande">Palette ⌘K</a><a href="#ia">Assistant IA</a><a href="#tarifs">Tarifs</a></nav>
+    <nav aria-label="Ressources"><h3>Ressources</h3><a href="#faq">FAQ</a><a href="#securite">Sécurité &amp; RGPD</a><a href="#calcul">Calculer mon temps</a><a href="#demo">Demander une démo</a></nav>
     <nav aria-label="Informations légales"><h3>Légal</h3><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#cgv">CGV</a></nav>
   </div>
-  <div class="wrap foot-bottom"><p>© <span data-year>2026</span> ImmoPilot. <span class="todo">[À COMPLÉTER : raison sociale, SIREN]</span></p><p>Aucun cookie traceur.</p></div>
+  <div class="wrap foot-bottom"><p>© <span data-year>2026</span> ImmoPilot. <a class="link" href="legal.html#mentions">Mentions légales</a></p><p>Aucun cookie traceur.</p></div>
 </footer>
 
 <!-- Palette ⌘K réelle -->
@@ -471,6 +527,8 @@
     <ul class="palette-list" id="cmdk-list" role="listbox" aria-label="Résultats" data-cmdk-list></ul>
   </div>
 </div>
+
+<a class="btn btn-primary sticky-cta" href="#demo" data-sticky-cta data-track="cta_sticky">Demander une démo</a>
 
 <div class="toast-region" aria-live="polite" data-toasts></div>
 </body>

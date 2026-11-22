@@ -331,6 +331,7 @@ export function initForm() {
     if (navigator.onLine === false) { status.textContent = "Vous semblez hors ligne. Vérifiez votre connexion, puis réessayez."; return; }
     const data = Object.fromEntries(new FormData(form));
     delete data._gotcha;
+    if (!data.offre) delete data.offre; // offre choisie dans les tarifs, envoyée seulement si renseignée
     setSending(true);
     track("demo_submit", { lots: data.lots });
     try {
@@ -351,4 +352,43 @@ export function initMisc() {
   const mac = /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent);
   if (!mac) for (const k of $$("[data-mod-key]")) k.textContent = "Ctrl";
   for (const y of $$("[data-year]")) y.textContent = new Date().getFullYear();
+}
+
+/* ---------- Calculateur : heures passées sur les candidatures (valeurs saisies par le visiteur) ---------- */
+export function initCalc() {
+  const root = $("[data-calc]"); if (!root) return;
+  const nf = new Intl.NumberFormat("fr-FR");
+  const val = (k) => Number($(`[data-calc-i="${k}"]`, root).value) || 0;
+  const update = () => {
+    const ads = val("ads"), cand = val("cand"), min = val("min");
+    for (const k of ["ads", "cand", "min"]) $(`[data-calc-o="${k}"]`, root).textContent = nf.format(val(k));
+    const total = ads * cand; const hours = Math.round(total * min / 60);
+    $("[data-calc-hours]", root).textContent = hours < 1 ? "Moins d’1 h" : `${nf.format(hours)} h`;
+    $("[data-calc-detail]", root).textContent = `soit ${nf.format(total)} candidature${total > 1 ? "s" : ""} à traiter`;
+  };
+  let tracked = false;
+  root.addEventListener("input", () => { update(); if (!tracked) { tracked = true; track("calc_used"); } });
+  update();
+}
+
+/* ---------- Parcours d’achat : offre choisie transmise au formulaire, bouton fixe sur mobile, FAQ en données structurées ---------- */
+export function initConversion() {
+  const offer = $("[data-form-offer]");
+  if (offer) for (const a of $$("[data-offer]")) a.addEventListener("click", () => { offer.value = a.dataset.offer; });
+  const cta = $("[data-sticky-cta]");
+  if (cta && "IntersectionObserver" in window) {
+    const seen = new Map(); const targets = [$("#top"), $("#calcul"), $("#tarifs"), $("#demo"), $(".footer")].filter(Boolean);
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) seen.set(e.target, e.isIntersecting);
+      cta.classList.toggle("is-on", ![...seen.values()].some(Boolean));
+    }, { threshold: 0.01 });
+    targets.forEach((t) => { seen.set(t, true); io.observe(t); });
+  }
+  const qa = $$("[data-faq] details").map((d) => ({ "@type": "Question", name: $("summary", d).textContent.trim(),
+    acceptedAnswer: { "@type": "Answer", text: $(".faq-a", d).textContent.trim() } }));
+  if (qa.length) {
+    const ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa });
+    document.head.append(ld);
+  }
 }

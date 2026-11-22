@@ -114,4 +114,5 @@ site = [int(x) for x in re.findall(r'data-price-month="(\d+)"', html)]
 p("Prix lus dans le site (data-price-month)", str(site), "doit être égal à la grille Phase 4")
 assert site == [PRIX["essentiel"], PRIX["agence"]], "Écart entre le site et la grille !"
 assert 'data-annual-discount="15"' in html and FAIT["remise_annuelle"] == 0.15, "Remise annuelle incohérente !"
+assert re.search(r"À partir de %d[\s\u202f\u00a0]€ HT par mois" % PRIX["essentiel"], html), "Prix d’appel de l’en-tête incohérent !"
 p("Contrôle de cohérence site ↔ calculs", "OK", "assertions passées")

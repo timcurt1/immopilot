@@ -1,6 +1,14 @@
-# ImmoPilot — Reste à compléter (mis à jour le 4 novembre 2026, après les études)
+# ImmoPilot — Reste à compléter (mis à jour le 16 novembre 2026)
 
-Les décisions de prix et de positionnement viennent de `docs/etudes/` (synthèse : `docs/etudes/00-synthese.md`). Ce qui manque encore reste visible sur le site sous forme de marqueur ambre `[À COMPLÉTER]` / `[À VALIDER]`.
+Les décisions de prix et de positionnement viennent de `docs/etudes/` (synthèse : `docs/etudes/00-synthese.md`). La page d’accueil n’affiche plus aucun marqueur : les phrases qui dépendaient d’une donnée inconnue ont été réécrites pour ne dire que ce qui est vrai aujourd’hui. Les marqueurs ambre `[À COMPLÉTER]` / `[À VALIDER]` restent visibles dans `legal.html`, où l’information est obligatoire.
+
+## 0. Engagements pris sur la page d’accueil — à tenir ou à corriger
+
+- « Un dossier et ses pièces sont supprimés sur demande, de l’agence ou du candidat » : l’application n’a pas de bouton de suppression, c’est donc à faire à la main dans Supabase.
+- « Nous vous transmettons vos données sur simple demande » (en attendant l’export CSV).
+- « Conservation : 3 ans après le dernier contact » pour les demandes de démo.
+- « Trente minutes, sur vos propres biens », puis « essai de 30 jours accompagné ».
+- Mention de TVA retirée de la page (« Prix hors taxes ») : elle reste à préciser dans les CGV.
 
 Pour tout lister :
 

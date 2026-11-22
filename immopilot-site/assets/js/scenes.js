@@ -187,15 +187,15 @@ export function initTri() {
 
 /* ================= ⌘K (démo scrubbée) ================= */
 const DEMO_CMDS = [
-  ["inbox", "Candidatures", "Aller à"], ["users", "Camille Durand", "Candidat"], ["bell", "Relances du jour", "Aller à"],
-  ["mail", "Relancer les dossiers incomplets (3)", "Action"], ["home", "T2 · Lyon 3e", "Bien"],
-  ["mail", "Relancer Hugo Lefèvre", "Action"], ["down", "Exporter en CSV", "Action"], ["cal", "Planifier une visite", "Action"],
+  ["inbox", "Candidatures", "Aller à"], ["users", "Camille Durand", "Candidat"], ["home", "T2 · Lyon 3e", "Bien"],
+  ["cal", "Visite · Camille Durand · samedi 10 h", "Visite"], ["users", "Hugo Lefèvre", "Candidat"],
+  ["list", "Relancer Camille Durand · 2 pièces", "Tâche"], ["bell", "À relancer", "Aller à"],
 ];
 export function initCmdkDemo() {
   const sec = $("#commande"); if (!sec) return;
   const pal = $("[data-cmdk-demo]", sec); const typed = $("[data-cmdk-typed]", sec);
   const list = $("[data-cmdk-results]", sec); const toastEl = $("[data-cmdk-toast]", sec);
-  const word = "relancer";
+  const word = "camille";
   let lastQ = null, lastSel = null;
   scene(sec, (p) => {
     if ((reduced.matches || short.matches)) p = 0.7; // mouvement réduit : on montre la palette ouverte, statique

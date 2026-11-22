@@ -77,7 +77,7 @@ Si vous ajoutez un traceur qui dépose des cookies (GA4, Meta Pixel…), vous de
 ## Architecture
 
 ```
-index.html             Page unique : 15 scènes, contenu lisible sans JS
+index.html             Page unique : 17 scènes (dont assistant IA et calculateur), contenu lisible sans JS
 legal.html             Mentions légales / confidentialité / CGV ([À COMPLÉTER])
 assets/css/main.css    @layer tokens → base → components → mock → scenes → a11y
 assets/js/spring.js    Ressorts Apple (amortissement + réponse), Tracker de vitesse, projection, rubber-band, FLIP
